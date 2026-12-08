@@ -27,3 +27,20 @@ Set-Location "C:\Users\peter\Desktop\PROJEKT WEB\cloudflare"
 ```
 
 Veřejnou adresu `.trycloudflare.com` najdeš ve výpisu. Sdílení ukončíš přes `Ctrl+C` v okně s tunelem. Pro místní spuštění s běžnou databází použij nový PowerShell.
+
+## 3. Nahraj všechny změny na GitHub
+
+V PowerShellu otevřeném ve složce `apex-supersporty` spusť:
+
+```powershell
+git status --short
+git add -A
+git diff --cached --stat
+```
+
+Pokud seznam obsahuje soubory, které chceš nahrát, pokračuj:
+
+```powershell
+git commit -m "Popis změn"
+git push
+```
