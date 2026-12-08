@@ -543,6 +543,8 @@ def create_app(db_path=None, *, secure=None):
             conn.execute("DELETE FROM users WHERE id=?", (account_id,))
 
         return redirect("/sprava/uzivatele")
+    
+    return app
 
 
 app = create_app()
