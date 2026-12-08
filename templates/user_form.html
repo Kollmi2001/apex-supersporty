@@ -16,7 +16,23 @@
     </select>
     {% if errors.role %}<span class="field-error" id="role-error">{{ errors.role }}</span>{% endif %}
     <label class="checkbox"><input type="checkbox" name="active" value="1" {% if values.active %}checked{% endif %}> Aktivní účet</label>
+        {{ field('new_password', 'Nové heslo', '', 'password', errors.get('new_password'),
+             {'maxlength':'128', 'autocomplete':'new-password'}) }}
+    <p class="hint">Pokud heslo měnit nechceš, nech pole prázdné.</p>
     <button type="submit" class="button">Uložit změny</button>
   </form>
+
+  {% if delete_error %}
+    <p class="notice notice-error" role="alert">{{ delete_error }}</p>
+  {% endif %}
+
+  <details>
+    <summary>Smazat uživatele</summary>
+    <p>Trvale smažeš účet {{ values.email }}. Účty spojené s rezervacemi můžeš deaktivovat.</p>
+    <form method="post" action="/sprava/uzivatele/{{ account_id }}/smazat">
+      {{ csrf_input(csrf) }}
+      <button type="submit" class="button button-danger">Trvale smazat účet</button>
+    </form>
+  </details>
 </section>
 {% endblock %}

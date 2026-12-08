@@ -16,7 +16,7 @@
     {% else %}<input type="hidden" name="next" value="{{ target }}">{% endif %}
     {{ field('email', 'E-mail', values.get('email', ''), 'email', errors.get('email'), {'required':'', 'maxlength':'254', 'autocomplete':'email'}) }}
     {{ field('password', 'Heslo', '', 'password', errors.get('password'), {'required':'', 'maxlength':'128', 'autocomplete':('new-password' if register else 'current-password')}) }}
-    {% if register %}<p class="hint">Heslo musí mít nejméně 12 znaků.</p>{% endif %}
+    {% if register %}<p class="hint">Heslo musí mít nejméně 4 znaky.</p>{% endif %}
     <button class="button" type="submit">{{ 'Zaregistrovat se' if register else 'Přihlásit se' }}</button>
   </form>
   {% if register %}<p class="switch">Už máte účet? <a href="/prihlaseni">Přihlaste se</a>.</p>
