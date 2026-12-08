@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf_input, field %}
+{% set heading = 'Úprava vozidla' if car else 'Nové vozidlo' %}
+{% set errors = errors|default({}) %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<a class="back" href="/sprava/vozy">← Vozidla</a>
+<section class="panel narrow">
+  <h1>{{ heading }}</h1>
+  <form method="post" class="form-stack">
+    {{ csrf_input(csrf) }}
+    {{ field('brand', 'Značka', values.get('brand', ''), error=errors.get('brand'), attrs={'required':'','maxlength':'60'}) }}
+    {{ field('model', 'Model', values.get('model', ''), error=errors.get('model'), attrs={'required':'','maxlength':'80'}) }}
+    {{ field('description', 'Popis', values.get('description', ''), 'textarea', errors.get('description'), {'required':'','maxlength':'2000'}) }}
+    {{ field('photo_url', 'Adresa fotografie (nepovinná)', values.get('photo_url', ''), error=errors.get('photo_url'), attrs={'maxlength':'1000'}) }}
+    {{ field('daily_price', 'Cena za den (Kč)', values.get('daily_price', ''), 'number', errors.get('daily_price'), {'required':'','min':'1','max':'9999999','step':'1'}) }}
+    <label class="checkbox"><input type="checkbox" name="active" value="1" {% if values.active %}checked{% endif %}> Aktivní v katalogu</label>
+    <button type="submit" class="button">{{ 'Uložit změny' if car else 'Uložit vozidlo' }}</button>
+  </form>
+</section>
+{% endblock %}

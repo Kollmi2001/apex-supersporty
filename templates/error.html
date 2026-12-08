@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set headings = {400:'Neplatný požadavek', 403:'Přístup odepřen', 404:'Stránka nenalezena', 405:'Akce není dostupná', 413:'Příliš velký formulář', 415:'Nepodporovaný formát formuláře'} %}
+{% block title %}{{ headings.get(code, 'Stránka není dostupná') }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="subtitle">HTTP {{ code }}</p>
+  <h1>{{ headings.get(code, 'Stránka není dostupná') }}</h1>
+  {% if code == 403 %}<p>Zkontrolujte přihlášení a oprávnění. Pokud formulář zůstal dlouho otevřený, obnovte stránku a zkuste akci znovu.</p>{% endif %}
+  {% if code == 404 %}<p>Odkaz už nemusí být platný.</p>{% endif %}
+  <a class="button" href="/">Zpět do katalogu</a>
+</section>
+{% endblock %}

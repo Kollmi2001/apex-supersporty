@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import photo, pagination %}
+{% block title %}Supersporty k pronájmu{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Supersporty<br>k pronájmu</h1>
+    <p>Vyberte si vůz, zvolte termín a požádejte o rezervaci na celý den nebo déle.</p>
+    <a class="button" href="#vozy">Prohlédnout vozy <span aria-hidden="true">↓</span></a>
+  </div>
+  {% if cars and cars[0].photo_url %}
+    <img class="hero-photo" src="{{ cars[0].photo_url }}" alt="{{ cars[0].brand }} {{ cars[0].model }}" fetchpriority="high">
+  {% endif %}
+</section>
+<section class="catalogue" id="vozy" aria-labelledby="vehicles-title">
+  <div class="section-title"><h2 id="vehicles-title">Vozový park</h2></div>
+  {% if cars %}
+    <div class="car-grid">
+      {% for car in cars %}
+      <article class="car-card">
+        <a class="photo-link" href="/vozy/{{ car.id }}" tabindex="-1" aria-hidden="true">{{ photo(car, true) }}</a>
+        <div class="card-content">
+          <h3>{{ car.brand }} {{ car.model }}</h3>
+          <div class="card-bottom"><p><strong>{{ car.daily_price|crowns }}</strong><small> za den</small></p><a class="text-link" href="/vozy/{{ car.id }}" aria-label="Detail vozu {{ car.brand }} {{ car.model }}">Detail vozu</a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {{ pagination(page, pages, "#vozy") }}
+  {% else %}<p class="empty">Momentálně nejsou v nabídce žádné vozy.</p>{% endif %}
+</section>
+{% endblock %}

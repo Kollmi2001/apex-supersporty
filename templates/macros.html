@@ -1,0 +1,32 @@
+{% macro notice(error) -%}
+  {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+{%- endmacro %}
+{% macro field(key, label, value='', type='text', error='', attrs={}) -%}
+  <label for="{{ key }}">{{ label }}</label>
+  {% if type == 'textarea' %}
+    <textarea id="{{ key }}" name="{{ key }}" {% if error %}aria-invalid="true" aria-describedby="{{ key }}-error"{% endif %}{% for k,v in attrs.items() %} {{ k }}="{{ v }}"{% endfor %}>{{ value }}</textarea>
+  {% else %}
+    <input id="{{ key }}" name="{{ key }}" type="{{ type }}" value="{{ value }}" {% if error %}aria-invalid="true" aria-describedby="{{ key }}-error"{% endif %}{% for k,v in attrs.items() %} {{ k }}="{{ v }}"{% endfor %}>
+  {% endif %}
+  {% if error %}<span class="field-error" id="{{ key }}-error">{{ error }}</span>{% endif %}
+{%- endmacro %}
+{% macro csrf_input(csrf) -%}<input type="hidden" name="csrf" value="{{ csrf }}">{%- endmacro %}
+{% macro photo(car, lazy=false) -%}
+  <div class="car-photo">
+    {% if car.photo_url %}
+      <img src="{{ car.photo_url }}" alt="{{ car.brand }} {{ car.model }}"{% if lazy %} loading="lazy"{% endif %}>
+    {% else %}
+      <span>Fotografie není k dispozici</span>
+    {% endif %}
+  </div>
+{%- endmacro %}
+{% macro badge(status, text) -%}<span class="badge badge-{{ status }}">{{ text }}</span>{%- endmacro %}
+{% macro pagination(page, pages, anchor='') -%}
+  {% if pages > 1 %}
+    <nav class="pagination" aria-label="Stránky seznamu">
+      {% if page > 1 %}<a class="button button-outline" href="?strana={{ page - 1 }}{{ anchor }}">← Předchozí</a>{% endif %}
+      <span>Strana {{ page }} z {{ pages }}</span>
+      {% if page < pages %}<a class="button button-outline" href="?strana={{ page + 1 }}{{ anchor }}">Další →</a>{% endif %}
+    </nav>
+  {% endif %}
+{%- endmacro %}

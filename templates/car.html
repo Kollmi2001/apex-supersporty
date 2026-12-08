@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import photo %}
+{% block title %}{{ car.brand }} {{ car.model }}{% endblock %}
+{% block content %}
+<a class="back" href="/">← Katalog</a>
+<div class="vehicle-detail">
+  {{ photo(car) }}
+  <section class="panel vehicle-summary">
+    <h1>{{ car.brand }} {{ car.model }}</h1>
+    <p class="price">{{ car.daily_price|crowns }} <small>za den</small></p>
+    <p class="multiline">{{ car.description }}</p>
+    {% if not user %}
+      <a class="button" href="/prihlaseni?next=/vozy/{{ car.id }}">Přihlásit se k rezervaci</a>
+    {% elif user.role == 'customer' %}
+      <a class="button" href="/vozy/{{ car.id }}/rezervace">Požádat o rezervaci</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

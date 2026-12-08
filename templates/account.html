@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf_input, field, notice %}
+{% set register = mode == 'register' %}
+{% set heading = 'Vytvořit účet' if register else 'Přihlášení' %}
+{% set errors = errors|default({}) %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ heading }}</h1>
+  {% if registered %}<p class="notice notice-success" role="status">Účet je vytvořený. Teď se můžete přihlásit.</p>{% endif %}
+  {{ notice(error) }}
+  <form method="post" class="form-stack">
+    {{ csrf_input(csrf) }}
+    {% if register %}
+      {{ field('name', 'Jméno', values.get('name', ''), error=errors.get('name'), attrs={'required':'', 'maxlength':'100', 'autocomplete':'name'}) }}
+    {% else %}<input type="hidden" name="next" value="{{ target }}">{% endif %}
+    {{ field('email', 'E-mail', values.get('email', ''), 'email', errors.get('email'), {'required':'', 'maxlength':'254', 'autocomplete':'email'}) }}
+    {{ field('password', 'Heslo', '', 'password', errors.get('password'), {'required':'', 'maxlength':'128', 'autocomplete':('new-password' if register else 'current-password')}) }}
+    {% if register %}<p class="hint">Heslo musí mít nejméně 12 znaků.</p>{% endif %}
+    <button class="button" type="submit">{{ 'Zaregistrovat se' if register else 'Přihlásit se' }}</button>
+  </form>
+  {% if register %}<p class="switch">Už máte účet? <a href="/prihlaseni">Přihlaste se</a>.</p>
+  {% else %}<p class="switch">Ještě nemáte účet? <a href="/registrace">Zaregistrujte se</a>.</p>{% endif %}
+</section>
+{% endblock %}

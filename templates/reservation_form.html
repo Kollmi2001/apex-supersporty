@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf_input, field, notice %}
+{% block title %}Nová rezervace{% endblock %}
+{% block content %}
+<a class="back" href="/vozy/{{ car.id }}">← Detail vozu</a>
+<section class="panel narrow">
+  <h1>Nová rezervace</h1>
+  <p class="subtitle">{{ car.brand }} {{ car.model }}</p>
+  {{ notice(error) }}
+  <form method="post" class="form-stack" data-quote>
+    {{ csrf_input(csrf) }}
+    <input type="hidden" name="quoted_price" value="{{ car.daily_price }}">
+    <div class="form-columns">
+      <div>{{ field('start_date', 'Datum převzetí', values.get('start_date', ''), 'date', attrs={'required':'', 'min':minimum_date}) }}</div>
+      <div>{{ field('end_date', 'Datum vrácení', values.get('end_date', ''), 'date', attrs={'required':'', 'min':minimum_date}) }}</div>
+    </div>
+    <p class="hint">Den vrácení se do ceny nepočítá.</p>
+    <p class="quote" aria-live="polite">{{ car.daily_price|crowns }} za den</p>
+    {% if car.active %}
+      <button class="button" type="submit">Odeslat žádost</button>
+    {% else %}
+      <p class="notice notice-error">Vůz je vyřazený z nabídky.</p>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}

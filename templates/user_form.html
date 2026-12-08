@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf_input, field %}
+{% set errors = errors|default({}) %}
+{% block title %}Úprava uživatele{% endblock %}
+{% block content %}
+<a class="back" href="/sprava/uzivatele">← Uživatelé</a>
+<section class="panel narrow">
+  <h1>Upravit účet</h1>
+  <form method="post" class="form-stack">
+    {{ csrf_input(csrf) }}
+    {{ field('name', 'Jméno', values.name, error=errors.get('name'), attrs={'required':'','maxlength':'100'}) }}
+    {{ field('email', 'E-mail', values.email, 'email', errors.get('email'), {'required':'','maxlength':'254'}) }}
+    <label for="role">Role</label>
+    <select name="role" id="role" required{% if errors.role %} aria-invalid="true" aria-describedby="role-error"{% endif %}>
+      {% for key, label in roles.items() %}<option value="{{ key }}" {% if values.role == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    {% if errors.role %}<span class="field-error" id="role-error">{{ errors.role }}</span>{% endif %}
+    <label class="checkbox"><input type="checkbox" name="active" value="1" {% if values.active %}checked{% endif %}> Aktivní účet</label>
+    <button type="submit" class="button">Uložit změny</button>
+  </form>
+</section>
+{% endblock %}

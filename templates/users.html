@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge %}
+{% block title %}Správa uživatelů{% endblock %}
+{% block content %}
+<header class="page-title"><h1>Uživatelé</h1></header>
+{% if saved %}<p class="notice notice-success" role="status">Účet byl uložen.</p>{% endif %}
+<div class="record-list">
+  {% for account in accounts %}
+    <article class="record">
+      <div><h2>{{ account.name }}</h2><p>{{ account.email }}</p></div>
+      <p>{{ roles[account.role] }}</p>
+      <div>{{ badge('approved' if account.active else 'cancelled', 'Aktivní' if account.active else 'Neaktivní') }}</div>
+      <a class="button button-outline" href="/sprava/uzivatele/{{ account.id }}" aria-label="Upravit účet {{ account.email }}">Upravit</a>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

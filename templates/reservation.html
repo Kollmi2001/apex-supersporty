@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, csrf_input, field, notice %}
+{% block title %}Rezervace #{{ reservation.id }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ '/sprava/rezervace' if staff else '/moje-rezervace' }}">← {{ 'Žádosti zákazníků' if staff else 'Moje rezervace' }}</a>
+<section class="panel narrow">
+  <div class="panel-heading"><h1>Rezervace #{{ reservation.id }}</h1>{{ badge(reservation.status, statuses[reservation.status]) }}</div>
+  {{ notice(error) }}
+  <dl class="facts">
+    <div><dt>Vozidlo</dt><dd>{{ reservation.brand }} {{ reservation.model }}</dd></div>
+    {% if staff %}<div><dt>Zákazník</dt><dd>{{ reservation.customer_name }}<br>{{ reservation.customer_email }}</dd></div>{% endif %}
+    <div><dt>Převzetí</dt><dd>{{ reservation.start_date|human_date }}</dd></div>
+    <div><dt>Vrácení</dt><dd>{{ reservation.end_date|human_date }}</dd></div>
+    <div><dt>Počet dní</dt><dd>{{ reservation.days }}</dd></div>
+    <div><dt>Cena za den</dt><dd>{{ reservation.daily_price|crowns }}</dd></div>
+    <div><dt>Celková cena</dt><dd><strong>{{ reservation.total|crowns }}</strong></dd></div>
+    {% if reservation.rejection_reason %}
+      <div><dt>Důvod zamítnutí</dt><dd class="multiline">{{ reservation.rejection_reason }}</dd></div>
+    {% endif %}
+  </dl>
+  {% if reservation.status == 'pending' %}
+    {% if staff %}
+      <div class="decision-actions">
+        <form method="post" action="/sprava/rezervace/{{ reservation.id }}/rozhodnout">
+          {{ csrf_input(csrf) }}
+          <button type="submit" class="button" name="action" value="approved">Schválit žádost</button>
+        </form>
+        <form method="post" action="/sprava/rezervace/{{ reservation.id }}/rozhodnout" class="form-stack">
+          {{ csrf_input(csrf) }}
+          {{ field('reason', 'Důvod zamítnutí', reason|default(''), 'textarea', attrs={'required':'', 'maxlength':'500'}) }}
+          <button type="submit" class="button button-danger" name="action" value="rejected">Zamítnout žádost</button>
+        </form>
+      </div>
+    {% else %}
+      <details class="cancel-details">
+        <summary>Zrušit žádost</summary>
+        <div>
+          <p>Potvrďte zrušení žádosti o tento termín.</p>
+          <form method="post" action="/moje-rezervace/{{ reservation.id }}/zrusit">
+            {{ csrf_input(csrf) }}
+            <button type="submit" class="button button-danger">Potvrdit zrušení</button>
+          </form>
+        </div>
+      </details>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

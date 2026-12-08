@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge %}
+{% block title %}Správa vozidel{% endblock %}
+{% block content %}
+<header class="page-title"><h1>Vozidla</h1><a class="button" href="/sprava/vozy/nove">Přidat vozidlo</a></header>
+{% if saved %}<p class="notice notice-success" role="status">Vozidlo bylo uloženo.</p>{% endif %}
+<div class="record-list">
+  {% for car in cars %}
+    <article class="record">
+      <div><h2>{{ car.brand }} {{ car.model }}</h2><p>Vozidlo #{{ car.id }}</p></div>
+      <p><strong>{{ car.daily_price|crowns }}</strong> za den</p>
+      <div>{{ badge('approved' if car.active else 'cancelled', 'V nabídce' if car.active else 'Vyřazené') }}</div>
+      <a class="button button-outline" href="/sprava/vozy/{{ car.id }}" aria-label="Upravit {{ car.brand }} {{ car.model }}">Upravit</a>
+    </article>
+  {% else %}<p class="empty">Vozový park je prázdný.</p>{% endfor %}
+</div>
+{% endblock %}

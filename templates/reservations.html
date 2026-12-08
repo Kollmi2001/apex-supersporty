@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import badge, pagination %}
+{% set heading = 'Žádosti zákazníků' if staff else 'Moje rezervace' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<header class="page-title"><h1>{{ heading }}</h1></header>
+<div class="record-list">
+  {% for item in reservations %}
+  <article class="record">
+    <div><h2>{{ item.brand }} {{ item.model }}</h2><p>#{{ item.id }}{% if staff %} · {{ item.customer_name }}{% endif %}</p></div>
+    <div><p>{{ item.start_date|human_date }} – {{ item.end_date|human_date }}</p><strong>{{ item.total|crowns }}</strong></div>
+    <div>{{ badge(item.status, statuses[item.status]) }}</div>
+    <a class="button button-outline" href="{{ '/sprava/rezervace/' if staff else '/moje-rezervace/' }}{{ item.id }}" aria-label="Otevřít rezervaci číslo {{ item.id }}">Otevřít</a>
+  </article>
+  {% else %}
+  <p class="empty">{% if staff %}Zatím nebyla podána žádná žádost.{% else %}Zatím nemáte žádné rezervace. <a href="/">Prohlédněte si katalog</a>.{% endif %}</p>
+  {% endfor %}
+</div>
+{{ pagination(page, pages) }}
+{% endblock %}
