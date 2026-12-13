@@ -70,7 +70,7 @@ def test_registration_login_logout(environment):
     fields = {"name": "Jana Nová", "email": "Jana@EXAMPLE.CZ", "password": PASSWORD}
     assert client.get("/vozy/1").status_code == 200
     assert client.get("/moje-rezervace", follow_redirects=False).headers["location"] == "/prihlaseni"
-    assert post(client, "/registrace", {**fields, "password": "short"}, "/registrace").status_code == 422
+    assert post(client, "/registrace", {**fields, "password": "abc"}, "/registrace").status_code == 422
     assert post(client, "/registrace", fields).status_code == 303
     assert post(client, "/registrace", fields).status_code == 422
     login(client, "jana@example.cz")
@@ -175,6 +175,25 @@ def test_admin_role_changes_and_account_lifecycle(environment):
         assert post(admin, "/sprava/uzivatele/5", values).status_code == 303
         login(account, "first@example.cz")
         assert account.get("/sprava/vozy").status_code == 200
+
+        new_password = "Jiné-heslo-2026"
+        assert post(admin, "/sprava/uzivatele/5", {**values, "new_password": new_password}).status_code == 303
+        assert account.get("/sprava/vozy", follow_redirects=False).status_code == 303
+        credentials = {"email": "first@example.cz", "password": PASSWORD}
+        assert post(account, "/prihlaseni", credentials, "/prihlaseni").status_code == 401
+        assert post(account, "/prihlaseni", {**credentials, "password": new_password}).status_code == 303
+        assert account.get("/sprava/vozy").status_code == 200
+
+        assert post(admin, "/sprava/uzivatele/1/smazat", {}).status_code == 409
+        assert post(admin, "/sprava/uzivatele/5/smazat", {}).status_code == 303
+        assert admin.get("/sprava/uzivatele/5").status_code == 404
+        assert account.get("/sprava/vozy", follow_redirects=False).status_code == 303
+
+    with TestClient(app) as customer:
+        login(customer, "second@example.cz")
+        assert create_booking(customer).status_code == 303
+        assert post(admin, "/sprava/uzivatele/6/smazat", {}).status_code == 409
+        assert admin.get("/sprava/uzivatele/6").status_code == 200
 
 
 def test_errors_and_photo_assets(environment):

@@ -1,5 +1,7 @@
 # Apex Supersporty
 
+(id:ukazka@example.cz, h:admin)
+
 ## 1. Spusť web
 
 V PowerShellu otevřeném ve složce `apex-supersporty` spusť:

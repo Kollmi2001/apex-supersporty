@@ -62,3 +62,10 @@ def transition(conn, reservation, action, actor_id=None, reason=""):
            closed_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'""",
         (action, actor_id, reason if action == "rejected" else None, reservation["id"]),
     )
+
+
+def reservation_display(row):
+    result = dict(row)
+    result["days"] = (date.fromisoformat(row["end_date"]) - date.fromisoformat(row["start_date"])).days
+    result["total"] = result["days"] * row["daily_price"]
+    return result
