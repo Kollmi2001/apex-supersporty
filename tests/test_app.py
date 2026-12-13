@@ -1,3 +1,4 @@
+"""Ověřuje přihlášení, oprávnění, rezervace, správu účtů a aut i načítání fotografií."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from html.parser import HTMLParser

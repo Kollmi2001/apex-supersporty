@@ -1,4 +1,4 @@
-"""Argon2id passwords and opaque session and CSRF tokens."""
+"""Hashuje a ověřuje hesla pomocí Argon2id a vytváří, hashuje a kontroluje bezpečnostní tokeny."""
 import hashlib
 import re
 import secrets

@@ -1,3 +1,4 @@
+# Určuje knihovny pro spuštění webu, HTML šablony, ověřování hesel a časová pásma ve Windows.
 fastapi>=0.115,<1
 uvicorn>=0.34,<1
 Jinja2>=3.1,<4

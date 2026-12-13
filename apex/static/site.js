@@ -1,3 +1,4 @@
+// Otevírá a zavírá mobilní navigaci a přepočítává odhad ceny při změně termínu ve formuláři.
 const menu = document.querySelector(".menu");
 const navigation = document.querySelector("#navigation");
 const compact = window.matchMedia("(max-width: 760px)");

@@ -1,4 +1,4 @@
-"""Registrace, přihlášení a odhlášení."""
+"""Obsluhuje registraci, ověřuje přihlašovací údaje a při přihlášení a odhlášení spravuje relaci."""
 import sqlite3
 import time
 

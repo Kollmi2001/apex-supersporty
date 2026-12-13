@@ -1,3 +1,4 @@
+# Vynechává z Gitu virtuální prostředí, dočasné soubory, místní nastavení a databáze.
 .venv/
 __pycache__/
 .pytest_cache/

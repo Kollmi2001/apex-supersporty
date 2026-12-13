@@ -1,4 +1,4 @@
-"""Local commands for database initialization and administrator setup."""
+"""Příkazy pro vytvoření databáze, doplnění ukázkových vozů a založení administrátora."""
 import argparse
 import getpass
 

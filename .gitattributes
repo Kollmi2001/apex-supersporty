@@ -1,2 +1,3 @@
+# Říká Gitu, že dokumenty PDF a obrázky WebP jsou binární soubory.
 *.pdf binary
 *.webp binary

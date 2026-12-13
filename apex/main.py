@@ -1,4 +1,4 @@
-"""Sestavení aplikace pro příkaz uvicorn app:app."""
+"""Sestaví aplikaci FastAPI, připraví databázi a připojí URL adresy, statické soubory a chybové stránky."""
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path

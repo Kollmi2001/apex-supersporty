@@ -1,3 +1,4 @@
+<!-- Návod ke spuštění Apex Supersporty, sdílení přes Cloudflare a nahrání změn na GitHub. -->
 # Apex Supersporty
 
 ## 1. Spusť web

@@ -1,3 +1,4 @@
+-- Definuje tabulky SQLite pro role, účty, auta, rezervace a relace včetně vazeb a indexů.
 CREATE TABLE IF NOT EXISTS roles (
     code TEXT PRIMARY KEY
 );

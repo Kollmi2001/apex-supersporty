@@ -1,4 +1,4 @@
-"""Žádosti zákazníků a jejich vyřízení správcem."""
+"""Obsluhuje vytvoření a zrušení rezervace zákazníkem i její schválení nebo zamítnutí správcem."""
 from fastapi import APIRouter, Depends, HTTPException, Request
 
 from ..db import connection

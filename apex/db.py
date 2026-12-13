@@ -1,4 +1,4 @@
-"""SQLite schema and transaction helpers."""
+"""Otevírá SQLite databázi, načítá její schéma, doplňuje role a řídí potvrzení zápisů."""
 import os
 import sqlite3
 from contextlib import contextmanager

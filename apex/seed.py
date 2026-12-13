@@ -1,4 +1,4 @@
-"""Ukázková auta pro příkaz manage.py seed."""
+"""Obsahuje devět ukázkových vozů a doplňuje chybějící položky podle značky a modelu."""
 
 DEMO_CARS = [
     ("Ferrari", "488 Spider", "Otevřený supersport s osmiválcem a dvouspojkovou převodovkou.",

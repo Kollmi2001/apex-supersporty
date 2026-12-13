@@ -1,4 +1,4 @@
-"""Veřejný katalog a správa vozidel."""
+"""Zobrazuje katalog a detail vozů a umožňuje správcům přidávat a upravovat auta, ceny a fotografie."""
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, Request

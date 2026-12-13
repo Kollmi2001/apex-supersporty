@@ -1,4 +1,4 @@
-"""Vykreslení stránek, přesměrování a stránkování."""
+"""Vykresluje šablony Jinja2, formátuje ceny a data a zajišťuje přesměrování a stránkování."""
 from datetime import date
 from pathlib import Path
 

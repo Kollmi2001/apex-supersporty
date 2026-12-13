@@ -1,4 +1,4 @@
-"""Načtení formulářů, přihlášený uživatel a kontrola oprávnění."""
+"""Načítá odeslané formuláře, ověřuje jejich token, zjišťuje přihlášeného uživatele a kontroluje jeho oprávnění."""
 import time
 from contextlib import contextmanager
 from urllib.parse import parse_qsl

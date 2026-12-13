@@ -1,4 +1,4 @@
-"""Pravidla pro údaje z formulářů účtu."""
+"""Ořezává mezery u jména a e-mailu, sjednocuje zápis e-mailu a ověřuje údaje účtu i délku hesla."""
 import re
 
 

@@ -1,4 +1,4 @@
-"""Správa účtů administrátorem."""
+"""Umožňuje administrátorovi měnit údaje, role a hesla účtů, deaktivovat je a případně je smazat."""
 from fastapi import APIRouter, Depends, Request
 
 from ..db import ROLES, connection

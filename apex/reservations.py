@@ -1,4 +1,4 @@
-"""Business rules shared by customer submission and staff approval."""
+"""Ověřuje termíny a dostupnost aut, mění stav rezervací a počítá dny pronájmu a celkovou cenu."""
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
