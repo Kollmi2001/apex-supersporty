@@ -1,42 +1,18 @@
-"""Společné funkce pro formuláře, přihlášení a zobrazení stránek."""
+"""Načtení formulářů, přihlášený uživatel a kontrola oprávnění."""
 import time
 from contextlib import contextmanager
-from datetime import date
-from pathlib import Path
 from urllib.parse import parse_qsl
 
 from fastapi import Depends, HTTPException, Request
-from fastapi.responses import RedirectResponse
-from fastapi.templating import Jinja2Templates
 
-from db import ROLES, connection
-from security import same_token, token, token_hash, valid_email, valid_token
+from db import connection
+from security import same_token, token_hash, valid_token
 
-ROOT = Path(__file__).resolve().parent
-TEMPLATES = Jinja2Templates(directory=ROOT / "templates")
-STATUSES = {
-    "pending": "Čeká na vyřízení",
-    "approved": "Schválená",
-    "rejected": "Zamítnutá",
-    "cancelled": "Zrušená",
-}
 SESSION = "supersporty_session"
 CSRF = "supersporty_csrf"
 SESSION_SECONDS = 12 * 60 * 60
 FLEET = ("fleet", "admin")
 BOOKING = ("booking", "admin")
-
-
-def crowns(value):
-    return f"{value:,}".replace(",", " ") + " Kč"
-
-
-def human_date(value):
-    parsed = date.fromisoformat(value)
-    return f"{parsed.day}. {parsed.month}. {parsed.year}"
-
-
-TEMPLATES.env.filters.update(crowns=crowns, human_date=human_date)
 
 
 def auth_user(request, conn):
@@ -96,27 +72,9 @@ async def submitted(request: Request):
     return fields
 
 
-def cookie(request, response, name, value, max_age):
-    response.set_cookie(name, value, max_age=max_age, secure=request.app.state.secure,
+def cookie(request, response, name, value):
+    response.set_cookie(name, value, max_age=SESSION_SECONDS, secure=request.app.state.secure,
                         httponly=True, samesite="lax")
-
-
-def render(request, template, user=None, status_code=200, **values):
-    csrf = request.cookies.get(CSRF, "")
-    fresh = not valid_token(csrf)
-    if fresh:
-        csrf = token()
-    response = TEMPLATES.TemplateResponse(
-        request=request, name=template, status_code=status_code,
-        context=dict(user=user, csrf=csrf, roles=ROLES, statuses=STATUSES, **values),
-    )
-    if fresh:
-        cookie(request, response, CSRF, csrf, SESSION_SECONDS)
-    return response
-
-
-def redirect(path):
-    return RedirectResponse(path, status_code=303)
 
 
 def required_row(row):
@@ -132,22 +90,3 @@ def valid_return(path):
     if path.startswith(prefix) and suffix.isascii() and suffix.isdigit() and len(suffix) <= 19:
         return path
     return "/"
-
-
-def page_for(request, count, size):
-    pages = max(1, (count + size - 1) // size)
-    value = request.query_params.get("strana", "1")
-    page = int(value) if value.isascii() and value.isdigit() and len(value) <= 9 else 1
-    page = min(pages, max(1, page))
-    return page, pages, (page - 1) * size
-
-
-def account_fields(fields):
-    values = {key: fields.get(key, "").strip() for key in ("name", "email")}
-    values["email"] = values["email"].casefold()
-    errors = {}
-    if not 1 <= len(values["name"]) <= 100:
-        errors["name"] = "Zadejte jméno dlouhé 1 až 100 znaků."
-    if not valid_email(values["email"]):
-        errors["email"] = "Zadejte platný e-mail."
-    return values, errors

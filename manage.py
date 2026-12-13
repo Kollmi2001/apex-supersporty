@@ -3,7 +3,8 @@ import argparse
 import getpass
 
 from db import configured_path, connection, initialize
-from security import hasher, valid_email, valid_password
+from forms import valid_email, valid_password
+from security import hasher
 
 DEMO_CARS = [
     ("Ferrari", "488 Spider", "Otevřený supersport s osmiválcem a dvouspojkovou převodovkou.",

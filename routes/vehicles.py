@@ -4,7 +4,8 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Depends, Request
 
 from db import connection
-from web import FLEET, ROOT, get_user, page_for, protect, redirect, render, required_row, submitted, write
+from views import ROOT, page_for, redirect, render
+from web import FLEET, get_user, protect, required_row, submitted, write
 
 router = APIRouter()
 

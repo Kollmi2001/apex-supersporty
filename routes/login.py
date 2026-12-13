@@ -5,8 +5,10 @@ import time
 from fastapi import APIRouter, Depends, Request
 
 from db import connection
-from security import hasher, token, token_hash, valid_password, valid_token, verify_password
-from web import CSRF, SESSION, SESSION_SECONDS, account_fields, cookie, get_user, redirect, render, submitted, valid_return
+from forms import account_fields, valid_password
+from security import hasher, token, token_hash, valid_token, verify_password
+from views import redirect, render
+from web import CSRF, SESSION, SESSION_SECONDS, cookie, get_user, submitted, valid_return
 
 DUMMY_PASSWORD_HASH = hasher.hash(token())
 
@@ -72,8 +74,8 @@ def login(request: Request, fields=Depends(submitted), user=Depends(get_user)):
         conn.execute("INSERT INTO sessions VALUES (?, ?, ?)",
                      (token_hash(session_token), account["id"], now + SESSION_SECONDS))
     response = redirect(target)
-    cookie(request, response, SESSION, session_token, SESSION_SECONDS)
-    cookie(request, response, CSRF, token(), SESSION_SECONDS)
+    cookie(request, response, SESSION, session_token)
+    cookie(request, response, CSRF, token())
     return response
 
 @router.post("/odhlaseni")
@@ -84,5 +86,5 @@ def logout(request: Request, fields=Depends(submitted)):
             conn.execute("DELETE FROM sessions WHERE token_hash=?", (token_hash(current),))
     response = redirect("/")
     response.delete_cookie(SESSION, secure=request.app.state.secure, httponly=True, samesite="lax")
-    cookie(request, response, CSRF, token(), SESSION_SECONDS)
+    cookie(request, response, CSRF, token())
     return response

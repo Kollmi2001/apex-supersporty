@@ -3,7 +3,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from db import connection
 from reservations import RESERVATION_SELECT, check_availability, find_reservation, parse_term, reservation_display, today, transition
-from web import BOOKING, get_user, page_for, protect, redirect, render, required_row, submitted, write
+from views import page_for, redirect, render
+from web import BOOKING, get_user, protect, required_row, submitted, write
 
 router = APIRouter()
 

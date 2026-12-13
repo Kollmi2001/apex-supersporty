@@ -2,8 +2,10 @@
 from fastapi import APIRouter, Depends, Request
 
 from db import ROLES, connection
-from security import hasher, valid_password
-from web import account_fields, protect, redirect, render, required_row, submitted, write
+from forms import account_fields, valid_password
+from security import hasher
+from views import redirect, render
+from web import protect, required_row, submitted, write
 
 router = APIRouter()
 

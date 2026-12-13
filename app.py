@@ -9,7 +9,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from db import configured_path, initialize
 from routes import bookings, login, users, vehicles
-from web import ROOT, CSRF as CSRF, get_user, redirect, render, valid_return
+from views import ROOT, redirect, render
+from web import CSRF as CSRF, get_user, valid_return
 
 
 def create_app(db_path=None, *, secure=None):

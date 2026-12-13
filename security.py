@@ -2,18 +2,15 @@
 import hashlib
 import re
 import secrets
-from hmac import compare_digest
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 
+from forms import valid_password
+
+
 hasher = PasswordHasher()
-EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
 TOKEN = re.compile(r"[A-Za-z0-9_-]{43}")
-
-
-def valid_email(email):
-    return len(email) <= 254 and EMAIL.fullmatch(email) is not None
 
 
 def token():
@@ -29,11 +26,7 @@ def valid_token(value):
 
 
 def same_token(left, right):
-    return valid_token(left) and valid_token(right) and compare_digest(left, right)
-
-
-def valid_password(password):
-    return 4 <= len(password) <= 128
+    return valid_token(left) and valid_token(right) and secrets.compare_digest(left, right)
 
 
 def verify_password(encoded, password):
