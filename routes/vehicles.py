@@ -17,11 +17,8 @@ def catalogue(request: Request, user=Depends(get_user)):
         cars = conn.execute(
             "SELECT * FROM cars WHERE active=1 ORDER BY id LIMIT 18 OFFSET ?", (offset,),
         ).fetchall()
-    photos = [car for car in cars if car["photo_url"]]
-    featured = next((car for car in photos if car["photo_url"] == "/static/cars/mclaren.webp"), None)
-    if featured is None and photos:
-        featured = photos[0]
-    return render(request, "catalogue.html", user, cars=cars, featured=featured, count=count, page=page, pages=pages)
+    return render(request, "catalogue.html", user, cars=cars, count=count, page=page, pages=pages)
+
 
 @router.get("/vozy/{car_id:int}")
 def car_detail(request: Request, car_id: int, user=Depends(get_user)):

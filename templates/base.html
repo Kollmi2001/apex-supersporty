@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Katalog{% endblock %} · Apex Supersporty</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=catalog-3">
   <script src="/static/site.js" defer></script>
 </head>
 <body>
@@ -14,7 +14,7 @@
     <a class="brand" href="/" aria-label="Apex Supersporty – katalog"><span class="brand-mark" aria-hidden="true">A</span><span>APEX <small>SUPERSPORTY</small></span></a>
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
     <nav id="navigation" aria-label="Hlavní navigace">
-      <a href="/">Katalog</a>
+      <a href="/"{% if request.url.path == '/' %} aria-current="page"{% endif %}>Katalog</a>
       {% if user %}
         {% if user.role == 'customer' %}<a href="/moje-rezervace">Moje rezervace</a>{% endif %}
         {% if user.role in ['fleet', 'admin'] %}<a href="/sprava/vozy">Vozidla</a>{% endif %}
@@ -23,7 +23,7 @@
         <form action="/odhlaseni" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button button-outline" type="submit">Odhlásit se</button></form>
       {% else %}
         <a href="/prihlaseni">Přihlášení</a>
-        <a class="button button-outline" href="/registrace">Registrace</a>
+        <a class="button" href="/registrace">Registrace</a>
       {% endif %}
     </nav>
   </div>
