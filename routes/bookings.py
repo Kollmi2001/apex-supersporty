@@ -38,8 +38,8 @@ def create_reservation(request: Request, car_id: int, fields=Depends(submitted))
         ).lastrowid
     return redirect(f"/moje-rezervace/{new_id}")
 
-@router.get("/moje-rezervace", name="my_reservations", dependencies=[Depends(protect("customer"))])
-@router.get("/sprava/rezervace", name="staff_reservations", dependencies=[Depends(protect(*BOOKING))])
+@router.get("/moje-rezervace", dependencies=[Depends(protect("customer"))])
+@router.get("/sprava/rezervace", dependencies=[Depends(protect(*BOOKING))])
 def reservation_list(request: Request, user=Depends(get_user)):
     staff = user["role"] in BOOKING
     where = "" if staff else " WHERE r.customer_id=?"
@@ -54,8 +54,8 @@ def reservation_list(request: Request, user=Depends(get_user)):
     return render(request, "reservations.html", user, staff=staff,
                   reservations=map(reservation_display, rows), page=page, pages=pages)
 
-@router.get("/moje-rezervace/{reservation_id:int}", name="my_reservation", dependencies=[Depends(protect("customer"))])
-@router.get("/sprava/rezervace/{reservation_id:int}", name="staff_reservation", dependencies=[Depends(protect(*BOOKING))])
+@router.get("/moje-rezervace/{reservation_id:int}", dependencies=[Depends(protect("customer"))])
+@router.get("/sprava/rezervace/{reservation_id:int}", dependencies=[Depends(protect(*BOOKING))])
 def reservation_detail(request: Request, reservation_id: int, user=Depends(get_user)):
     staff = user["role"] in BOOKING
     with connection(request.app.state.db) as conn:

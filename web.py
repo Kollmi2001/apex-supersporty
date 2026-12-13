@@ -44,7 +44,7 @@ def auth_user(request, conn):
     if not valid_token(cookie):
         return None
     return conn.execute(
-        """SELECT u.id, u.name, u.email, u.role FROM users u
+        """SELECT u.id, u.role FROM users u
            JOIN sessions s ON s.user_id=u.id
            WHERE s.token_hash=? AND s.expires_at>? AND u.active=1""",
         (token_hash(cookie), int(time.time())),
