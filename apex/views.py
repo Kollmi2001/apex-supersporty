@@ -5,12 +5,12 @@ from pathlib import Path
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from db import ROLES
-from security import token, valid_token
-from web import CSRF, cookie
+from .db import ROLES
+from .security import token, valid_token
+from .web import CSRF, cookie
 
-ROOT = Path(__file__).resolve().parent
-TEMPLATES = Jinja2Templates(directory=ROOT / "templates")
+APP_DIR = Path(__file__).resolve().parent
+TEMPLATES = Jinja2Templates(directory=APP_DIR / "templates")
 STATUSES = {
     "pending": "Čeká na vyřízení",
     "approved": "Schválená",

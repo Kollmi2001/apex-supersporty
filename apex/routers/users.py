@@ -1,11 +1,11 @@
 """Správa účtů administrátorem."""
 from fastapi import APIRouter, Depends, Request
 
-from db import ROLES, connection
-from forms import account_fields, valid_password
-from security import hasher
-from views import redirect, render
-from web import protect, required_row, submitted, write
+from ..db import ROLES, connection
+from ..forms import account_fields, valid_password
+from ..security import hasher
+from ..views import redirect, render
+from ..web import protect, required_row, submitted, write
 
 router = APIRouter()
 

@@ -3,9 +3,9 @@ from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, Request
 
-from db import connection
-from views import ROOT, page_for, redirect, render
-from web import FLEET, get_user, protect, required_row, submitted, write
+from ..db import connection
+from ..views import APP_DIR, page_for, redirect, render
+from ..web import FLEET, get_user, protect, required_row, submitted, write
 
 router = APIRouter()
 
@@ -49,7 +49,7 @@ def valid_photo(photo):
         return True
     filename = photo.removeprefix("/static/cars/")
     if filename != photo and filename.endswith(".webp") and filename[:-5].isalnum():
-        return (ROOT / "static" / "cars" / filename).is_file()
+        return (APP_DIR / "static" / "cars" / filename).is_file()
     if len(photo) > 1000 or any(char.isspace() for char in photo):
         return False
     try:

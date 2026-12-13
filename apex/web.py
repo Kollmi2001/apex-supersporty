@@ -5,8 +5,8 @@ from urllib.parse import parse_qsl
 
 from fastapi import Depends, HTTPException, Request
 
-from db import connection
-from security import same_token, token_hash, valid_token
+from .db import connection
+from .security import same_token, token_hash, valid_token
 
 SESSION = "supersporty_session"
 CSRF = "supersporty_csrf"

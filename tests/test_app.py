@@ -6,10 +6,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import CSRF, create_app
-from db import connection
+from apex.db import connection
 from manage import main
-from reservations import today
-from security import hasher
+from apex.reservations import today
+from apex.security import hasher
 
 PASSWORD = "Testovaci-heslo-2026"
 

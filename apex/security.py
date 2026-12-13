@@ -6,7 +6,7 @@ import secrets
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 
-from forms import valid_password
+from .forms import valid_password
 
 
 hasher = PasswordHasher()
