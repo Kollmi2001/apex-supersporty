@@ -12,6 +12,18 @@ DEMO_CARS = [
      "/static/cars/huracan.webp", 34900),
     ("Porsche", "911 GT3", "Silniční sportovní vůz s atmosférickým šestiválcem a podvozkem naladěným na okruh.",
      "/static/cars/gt3.webp", 18900),
+    ("McLaren", "720S", "Lehký britský supersport s osmiválcem a dvěma turbodmychadly.",
+     "/static/cars/mclaren.webp", 36900),
+    ("Audi", "R8 V10 plus", "Kupé s atmosférickým desetiválcem a pohonem všech kol.",
+     "/static/cars/audi.webp", 22900),
+    ("Chevrolet", "Corvette Stingray", "Americké kupé generace C8 s osmiválcem za sedadly.",
+     "/static/cars/corvette.webp", 19900),
+    ("BMW", "M4 Competition", "Sportovní kupé s přeplňovaným řadovým šestiválcem.",
+     "/static/cars/bmw.webp", 14900),
+    ("Nissan", "GT-R", "Japonské kupé generace R35 s pohonem všech kol.",
+     "/static/cars/nissan.webp", 17900),
+    ("Toyota", "GR Supra", "Sportovní kupé s třílitrovým řadovým šestiválcem.",
+     "/static/cars/supra.webp", 11900),
 ]
 
 
@@ -19,7 +31,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init", help="Vytvoří schéma databáze.")
-    commands.add_parser("seed", help="Přidá tři ukázková vozidla.")
+    commands.add_parser("seed", help="Doplní ukázková vozidla do databáze.")
     admin = commands.add_parser("admin", help="Vytvoří nový účet administrátora.")
     admin.add_argument("email")
     admin.add_argument("--name", default="Administrátor")
@@ -28,24 +40,24 @@ def main():
     initialize(path)
     if args.command == "init":
         print(f"Databáze je připravena: {path}")
-    if args.command == "seed":
+    elif args.command == "seed":
         with connection(path, write=True) as conn:
-            for car in DEMO_CARS:
-                match = conn.execute("SELECT id FROM cars WHERE brand=? AND model=?", car[:2]).fetchone()
-                if not match:
-                    conn.execute(
-                        "INSERT INTO cars (brand, model, description, photo_url, daily_price) VALUES (?, ?, ?, ?, ?)",
-                        car,
-                    )
+            # Doplň jen chybějící vozy, aby seed nepřepsal úpravy správce.
+            conn.executemany(
+                """INSERT INTO cars (brand, model, description, photo_url, daily_price)
+                   SELECT ?, ?, ?, ?, ?
+                   WHERE NOT EXISTS (SELECT 1 FROM cars WHERE brand=? AND model=?)""",
+                [(*car, *car[:2]) for car in DEMO_CARS],
+            )
         print("Ukázková vozidla jsou připravena.")
-    if args.command == "admin":
+    else:
         email = args.email.strip().casefold()
         name = args.name.strip()
         if not valid_email(email) or not 1 <= len(name) <= 100:
             parser.error("Zadejte platné jméno a e-mail.")
         password = getpass.getpass("Heslo administrátora: ")
         if password != getpass.getpass("Heslo znovu: ") or not valid_password(password):
-            parser.error("Hesla se musí shodovat a mít 12 až 128 znaků.")
+            parser.error("Hesla se musí shodovat a mít 4 až 128 znaků.")
         encoded = hasher.hash(password)
         with connection(path, write=True) as conn:
             if conn.execute("SELECT 1 FROM users WHERE email=?", (email,)).fetchone():

@@ -1,5 +1,5 @@
 Fotografie vozů · Wikimedia Commons
-Všechny fotografie jsou použity pod licencí CC BY-SA 4.0.
+Pokud u fotografie není uvedeno jinak, platí licence CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 Úpravy: změna rozlišení a převod do WebP, na webu ořez výřezu v rámečku.
 
@@ -11,3 +11,22 @@ https://commons.wikimedia.org/wiki/File:Lamborghini_Huracan_EVO.jpg
 
 „Porsche 911 992 GT3.jpg“ · MrWalkr
 https://commons.wikimedia.org/wiki/File:Porsche_911_992_GT3.jpg
+
+„McLaren 720S Orange.jpg“ · Calreyn88
+https://commons.wikimedia.org/wiki/File:McLaren_720S_Orange.jpg
+
+„2018 Audi R8 Coupe V10 plus Front.jpg“ · Vauxford
+https://commons.wikimedia.org/wiki/File:2018_Audi_R8_Coupe_V10_plus_Front.jpg
+
+„BMW M4 Competition Coupē (G82) front.jpg“ · Tokumeigakarinoaoshima
+https://commons.wikimedia.org/wiki/File:BMW_M4_Competition_Coup%C4%93_%28G82%29_front.jpg
+
+„Nissan GT-R (4BA-R35) front.jpg“ · Tokumeigakarinoaoshima
+https://commons.wikimedia.org/wiki/File:Nissan_GT-R_(4BA-R35)_front.jpg
+
+„2019 Toyota Supra Pro Automatic 3.0 Front.jpg“ · Vauxford
+https://commons.wikimedia.org/wiki/File:2019_Toyota_Supra_Pro_Automatic_3.0_Front.jpg
+
+„Chevrolet Corvette Stingray C8.jpg“ · BerlinWilmer
+https://commons.wikimedia.org/wiki/File:Chevrolet_Corvette_Stingray_C8.jpg
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/

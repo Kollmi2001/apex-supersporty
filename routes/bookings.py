@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 
 from db import connection
-from reservations import check_availability, find_reservation, parse_term, reservation_display, today, transition
-from web import BOOKING, page_for, protect, redirect, render, required_row, submitted, write
+from reservations import RESERVATION_SELECT, check_availability, find_reservation, parse_term, reservation_display, today, transition
+from web import BOOKING, get_user, page_for, protect, redirect, render, required_row, submitted, write
 
 router = APIRouter()
 
@@ -38,42 +38,30 @@ def create_reservation(request: Request, car_id: int, fields=Depends(submitted))
         ).lastrowid
     return redirect(f"/moje-rezervace/{new_id}")
 
-def reservation_list(request, user, *, staff):
+@router.get("/moje-rezervace", name="my_reservations", dependencies=[Depends(protect("customer"))])
+@router.get("/sprava/rezervace", name="staff_reservations", dependencies=[Depends(protect(*BOOKING))])
+def reservation_list(request: Request, user=Depends(get_user)):
+    staff = user["role"] in BOOKING
     where = "" if staff else " WHERE r.customer_id=?"
-    query = """
-        SELECT r.*, c.brand, c.model, u.name AS customer_name
-        FROM reservations r JOIN cars c ON c.id=r.car_id JOIN users u ON u.id=r.customer_id
-    """
     parameters = () if staff else (user["id"],)
     with connection(request.app.state.db) as conn:
         count = conn.execute("SELECT COUNT(*) FROM reservations r" + where, parameters).fetchone()[0]
         page, pages, offset = page_for(request, count, 20)
         rows = conn.execute(
-            query + where + " ORDER BY (r.status='pending') DESC, r.id DESC LIMIT 20 OFFSET ?",
+            RESERVATION_SELECT + where + " ORDER BY (r.status='pending') DESC, r.id DESC LIMIT 20 OFFSET ?",
             (*parameters, offset),
         ).fetchall()
     return render(request, "reservations.html", user, staff=staff,
                   reservations=map(reservation_display, rows), page=page, pages=pages)
 
-@router.get("/moje-rezervace")
-def my_reservations(request: Request, user=Depends(protect("customer"))):
-    return reservation_list(request, user, staff=False)
-
-@router.get("/sprava/rezervace")
-def staff_reservations(request: Request, user=Depends(protect(*BOOKING))):
-    return reservation_list(request, user, staff=True)
-
-@router.get("/moje-rezervace/{reservation_id:int}")
-def my_reservation(request: Request, reservation_id: int, user=Depends(protect("customer"))):
+@router.get("/moje-rezervace/{reservation_id:int}", name="my_reservation", dependencies=[Depends(protect("customer"))])
+@router.get("/sprava/rezervace/{reservation_id:int}", name="staff_reservation", dependencies=[Depends(protect(*BOOKING))])
+def reservation_detail(request: Request, reservation_id: int, user=Depends(get_user)):
+    staff = user["role"] in BOOKING
     with connection(request.app.state.db) as conn:
-        row = required_row(find_reservation(conn, reservation_id, user["id"]))
-    return render(request, "reservation.html", user, reservation=reservation_display(row), staff=False)
+        row = required_row(find_reservation(conn, reservation_id, None if staff else user["id"]))
+    return render(request, "reservation.html", user, reservation=reservation_display(row), staff=staff)
 
-@router.get("/sprava/rezervace/{reservation_id:int}")
-def staff_reservation(request: Request, reservation_id: int, user=Depends(protect(*BOOKING))):
-    with connection(request.app.state.db) as conn:
-        row = required_row(find_reservation(conn, reservation_id))
-    return render(request, "reservation.html", user, reservation=reservation_display(row), staff=True)
 
 @router.post("/moje-rezervace/{reservation_id:int}/zrusit")
 def cancel(request: Request, reservation_id: int, fields=Depends(submitted)):

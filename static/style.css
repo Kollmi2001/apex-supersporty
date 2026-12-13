@@ -1,15 +1,15 @@
 :root {
   color-scheme: dark;
-  --bg: #111314;
-  --surface: #1b1e20;
-  --raised: #232729;
-  --edge: #3c4246;
+  --bg: #111114;
+  --surface: #1a1b20;
+  --raised: #25262d;
+  --edge: #373840;
   --text: #f5f2e9;
   --muted: #bec6c4;
-  --accent: #d7ed76;
-  --accent-hover: #edff9f;
+  --accent: #ffc078;
+  --accent-hover: #ffd5a1;
   --danger: #ffc0bc;
-  --focus: #e3f894;
+  --focus: #ffd5a1;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.55;
@@ -49,22 +49,33 @@ h1, h2, h3 { margin: 0; line-height: 1.12; overflow-wrap: anywhere; }
 h1 { font-size: clamp(2rem, 4vw, 3.35rem); letter-spacing: -.05em; }
 h2 { font-size: clamp(1.35rem, 2.3vw, 2.1rem); letter-spacing: -.035em; }
 p { overflow-wrap: anywhere; }
-.hero { position: relative; display: grid; align-items: end; isolation: isolate; overflow: hidden; min-height: clamp(390px, 41vw, 555px); border: 1px solid var(--edge); border-radius: 15px; background: #202627; }
-.hero::after { position: absolute; content: ""; z-index: -1; inset: 0; background: linear-gradient(90deg, #121615 1%, #121615eb 23%, #12161593 44%, #12161512 73%), linear-gradient(0deg,#101312b0,transparent 45%); }
-.hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 59%; }
-.hero-copy { padding: clamp(24px, 5vw, 64px); }
-.hero-copy h1 { font-size: clamp(3rem, 7.3vw, 6.7rem); line-height: .96; letter-spacing: -.07em; font-weight: 850; }
-.hero-copy p { margin: 20px 0 25px; max-width: 32ch; color: #e0e6df; font-size: 1.02rem; }
-.catalogue { margin-top: 45px; }
-.section-title { margin-bottom: 18px; }
-.car-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+/* Úvod a karty vozového parku */
+.hero {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  overflow: hidden; border: 1px solid var(--edge); border-radius: 20px; background: var(--surface);
+}
+.hero-text-only { grid-template-columns: 1fr; }
+.hero-copy { align-self: center; padding: clamp(24px, 4vw, 56px); }
+.hero-copy h1 { font-size: clamp(2.6rem, 5.3vw, 5.3rem); line-height: .96; letter-spacing: -.075em; font-weight: 850; }
+.hero-copy p { margin: 20px 0 25px; max-width: 32ch; color: var(--muted); }
+.hero-visual { position: relative; min-height: 330px; }
+.hero-visual img { display: block; width: 100%; height: 100%; position: absolute; object-fit: cover; object-position: 52% center; }
+.hero-visual p {
+  position: absolute; right: 15px; bottom: 14px; margin: 0;
+  border-radius: 6px; background: #111114e8; padding: 6px 11px; color: var(--text); font-size: .82rem;
+}
+.catalogue { margin-top: 40px; }
+.section-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 15px; }
+.section-title span { color: var(--muted); font-size: .88rem; }
+.car-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px; }
 .car-card, .panel, .record, .empty { border: 1px solid var(--edge); border-radius: 12px; background: var(--surface); }
 .car-card { overflow: hidden; }
-.car-photo { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9; background: #282d30; color: var(--muted); text-align: center; }
+.car-photo { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9; background: var(--raised); color: var(--muted); text-align: center; }
 .car-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .photo-link { display: block; }
-.card-content { padding: 17px; }
-.card-content h3 { font-size: 1.1rem; }
+.card-content { padding: 15px 17px 17px; }
+.car-brand { margin: 0 0 2px; color: var(--muted); font-size: .76rem; letter-spacing: .075em; text-transform: uppercase; }
+.card-content h3 { font-size: 1.35rem; letter-spacing: -.035em; }
 .card-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .card-bottom p { margin: 0; }
 small, .hint, .switch, .subtitle { color: var(--muted); }
@@ -123,9 +134,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
   .header-layout { flex-wrap: wrap; min-height: 65px; padding-block: 11px; }
   nav { width: 100%; flex-wrap: wrap; gap: 13px; padding-bottom: 6px; }
   main { padding-block: 20px 48px; }
-  .hero { min-height: 410px; }
-  .hero::after { background: linear-gradient(0deg, #101312 0%, #101312e8 28%, #10131238 70%, transparent 100%); }
-  .hero-photo { object-position: 62% top; height: 73%; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 0; aspect-ratio: 16 / 9; }
   .catalogue { margin-top: 30px; }
   .vehicle-detail { grid-template-columns: 1fr; }
   .record { grid-template-columns: minmax(0, 1fr) auto; }
@@ -133,7 +143,6 @@ dd { margin: 0; overflow-wrap: anywhere; }
 }
 @media (max-width: 450px) {
   .form-columns { grid-template-columns: 1fr; gap: 6px; }
-  .hero-copy { padding: 20px; }
   .hero-copy h1 { font-size: clamp(2.65rem, 11vw, 3.8rem); }
 }
 .pagination { margin-top: 20px; justify-content: center; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: .9rem; }

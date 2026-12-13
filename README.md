@@ -1,7 +1,5 @@
 # Apex Supersporty
 
-(id:ukazka@example.cz, h:admin)
-
 ## 1. Spusť web
 
 V PowerShellu otevřeném ve složce `apex-supersporty` spusť:
@@ -12,9 +10,17 @@ V PowerShellu otevřeném ve složce `apex-supersporty` spusť:
 
 Otevři [místní web](http://127.0.0.1:8000) a nech PowerShell běžet.
 
+Po aktualizaci můžeš jednorázově doplnit ukázková auta:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py seed
+```
+
+Příkaz doplní jen chybějící vozy podle značky a modelu.
+
 ## 2. Veřejný odkaz přes Cloudflare
 
-Pro veřejnou ukázku spusť Uvicorn s databází ukázky. Pokud už Uvicorn běží, zastav ho přes `Ctrl+C` a ve stejném okně zadej:
+Pro veřejnou ukázku spusť Uvicorn s databází ukázky. Pokud chceš doplnit auta i do ní, po nastavení cesty spusť `manage.py seed`. Pokud už Uvicorn běží, zastav ho přes `Ctrl+C` a ve stejném okně zadej:
 
 ```powershell
 $env:SUPERSPORTY_DB = Join-Path (Get-Location) 'data\ukazka.sqlite3'

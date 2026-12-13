@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from app import CSRF, create_app
 from db import connection
+from manage import main
 from reservations import today
 from security import hasher
 
@@ -221,3 +222,29 @@ def test_reservations_pagination(environment):
     assert "Strana 2 z 2" in second_page.text
     assert first_page.text.count('class="record"') == 20
     assert second_page.text.count('class="record"') == 2
+
+
+def test_seed_adds_catalogue_cars_without_overwriting_existing_data(environment, monkeypatch):
+    app, client = environment
+    monkeypatch.setenv("SUPERSPORTY_DB", str(app.state.db))
+    monkeypatch.setattr("sys.argv", ["manage.py", "seed"])
+    main()
+    main()
+
+    with connection(app.state.db) as conn:
+        cars = conn.execute("SELECT id, model, daily_price, photo_url FROM cars ORDER BY id").fetchall()
+    assert len(cars) == 9
+    assert (cars[0]["id"], cars[0]["daily_price"]) == (1, 25000)
+    assert all(client.get(car["photo_url"]).status_code == 200 for car in cars)
+    page = client.get("/")
+    assert page.text.count('class="car-card"') == 9
+    assert "9 vozů" in page.text
+
+    login(client, "fleet@example.cz")
+    car = next(car for car in cars if car["model"] == "720S")
+    url = f"/sprava/vozy/{car['id']}"
+    fields = {"brand": "McLaren", "model": "720S", "description": "Ukázkový vůz",
+              "photo_url": car["photo_url"], "daily_price": "36900", "active": "1"}
+    assert post(client, url, fields, url).status_code == 303
+    missing_photo = {**fields, "photo_url": "/static/cars/chybi.webp"}
+    assert post(client, url, missing_photo, url).status_code == 422

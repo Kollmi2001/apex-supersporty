@@ -3,6 +3,10 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 PRAGUE = ZoneInfo("Europe/Prague")
+RESERVATION_SELECT = """
+    SELECT r.*, c.brand, c.model, u.name AS customer_name, u.email AS customer_email
+    FROM reservations r JOIN cars c ON c.id=r.car_id JOIN users u ON u.id=r.customer_id
+"""
 
 
 def parse_term(start_value, end_value):
@@ -37,11 +41,7 @@ def check_availability(conn, car, start, end):
 
 
 def find_reservation(conn, reservation_id, customer_id=None):
-    query = """
-        SELECT r.*, c.brand, c.model, u.name AS customer_name, u.email AS customer_email
-        FROM reservations r JOIN cars c ON c.id=r.car_id JOIN users u ON u.id=r.customer_id
-        WHERE r.id=?
-    """
+    query = RESERVATION_SELECT + " WHERE r.id=?"
     if customer_id is None:
         return conn.execute(query, (reservation_id,)).fetchone()
     return conn.execute(query + " AND r.customer_id=?", (reservation_id, customer_id)).fetchone()
