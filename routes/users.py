@@ -60,15 +60,12 @@ def save_user(request: Request, account_id: int, fields=Depends(submitted)):
                 account_id=account_id, values=values, errors=errors,
             )
 
+        values["password_hash"] = hasher.hash(new_password) if new_password else None
         conn.execute(
-            "UPDATE users SET name=?, email=?, role=?, active=? WHERE id=?",
-            (values["name"], values["email"], values["role"], values["active"], account_id),
+            """UPDATE users SET name=:name, email=:email, role=:role, active=:active,
+               password_hash=COALESCE(:password_hash, password_hash) WHERE id=:id""",
+            {**values, "id": account_id},
         )
-        if new_password:
-            conn.execute(
-                "UPDATE users SET password_hash=? WHERE id=?",
-                (hasher.hash(new_password), account_id),
-            )
         if new_password or not values["active"]:
             conn.execute("DELETE FROM sessions WHERE user_id=?", (account_id,))
 
